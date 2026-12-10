@@ -39,6 +39,7 @@ namespace MentorMatch.Data.Models
             }
         }
 
-        public DemandeMentorat() { }
+        private DemandeMentorat() { }
+
     }
 }
