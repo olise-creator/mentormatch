@@ -45,7 +45,7 @@ namespace MentorMatch.Data
                 new EtudiantMentor
                 {
                     Nom = "Lavoie",
-                    Prenom = "Émilie",
+                    Prenom = "Emilie",
                     Session = 6,
                     Specialite = TypeSpecialite.Réseau,
                     CompetencePrincipale = DomaineCompetence.SecuriteClientServeur
