@@ -33,7 +33,8 @@ namespace MentorMatch.Data.Data
 
         public void AjouterDemande(DemandeMentorat demande)
         {
-            // TODO: Compléter
+            _context.DemandesMentorat.Add(demande);
+            _context.SaveChanges();
         }
 
         /// <summary>
@@ -42,8 +43,21 @@ namespace MentorMatch.Data.Data
         /// <param name="demande">La demande contenant les nouvelles valeurs (et l'identifiant de la demande à modifier)</param>
         public void ModifierDemande(DemandeMentorat demande)
         {
-            // TODO: Compléter
-            //  - Une demande assignée à un mentor ne peut pas être modifiée.
+            DemandeMentorat? demandeExistante = _context.DemandesMentorat.Find(demande.Id);
+
+            // Une demande assignée à un mentor ne peut pas être modifiée.
+            if (demandeExistante == null || demandeExistante.EtudiantMentorId != null)
+            {
+                return;
+            }
+
+            demandeExistante.Titre = demande.Titre;
+            demandeExistante.Description = demande.Description;
+            demandeExistante.NumeroEtudiant = demande.NumeroEtudiant;
+            demandeExistante.Domaine = demande.Domaine;
+            demandeExistante.DateFin = demande.DateFin;
+
+            _context.SaveChanges();
         }
 
         public void SupprimerDemande(int id)
@@ -68,9 +82,29 @@ namespace MentorMatch.Data.Data
             }
         }
 
+        /// <summary>
+        /// Retire le mentor assigné à une demande. La demande redevient en attente.
+        /// On ne fait rien si la demande n'existe pas, n'a pas de mentor ou est terminée.
+        /// </summary>
+        /// <param name="demandeId">L'identifiant de la demande dont on retire le mentor</param>
         public void RetirerMentor(int demandeId)
         {
-            // TODO: Compléter
+            DemandeMentorat? demande = _context.DemandesMentorat.Find(demandeId);
+
+            if (demande == null || demande.EtudiantMentorId == null)
+            {
+                return;
+            }
+
+            DateOnly aujourdhui = DateOnly.FromDateTime(DateTime.Now);
+            if (demande.DateFin < aujourdhui)
+            {
+                return;
+            }
+
+            demande.EtudiantMentorId = null;
+            demande.EtudiantMentor = null;
+            _context.SaveChanges();
         }
 
         public int GetNombreDemandesEnCours()
@@ -85,8 +119,8 @@ namespace MentorMatch.Data.Data
         {
             DateOnly aujourdhui = DateOnly.FromDateTime(DateTime.Now);
 
-            // TODO: Retirer return 0; et compléter
-            return 0;
+            return _context.DemandesMentorat
+                .Count(d => aujourdhui <= d.DateFin && d.EtudiantMentorId == null);
         }
     }
 }

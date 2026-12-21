@@ -2,7 +2,9 @@
 using MentorMatch.Data.Models.TypesEnum;
 using MentorMatch.ViewModels.ViewModelsUtilitaires;
 using System;
+using System.Globalization;
 using System.Linq;
+using System.Text;
 
 namespace MentorMatch.ViewModels
 {
@@ -99,17 +101,40 @@ namespace MentorMatch.ViewModels
             }
         }
 
-        // TODO: Créer la propriété calculée Courriel (format : prenom.nom@cegepoutaouais.qc.ca)
+        /// <summary>
+        /// Courriel du mentor (format : prenom.nom@cegepoutaouais.qc.ca), en minuscules et sans accents
+        /// </summary>
+        public string Courriel => $"{SansAccents(_mentor.Prenom)}.{SansAccents(_mentor.Nom)}@cegepoutaouais.qc.ca".ToLower();
+
+        // Ex. : "Côté" => "Cote"
+        private static string SansAccents(string texte)
+        {
+            string decompose = texte.Normalize(NormalizationForm.FormD);
+            StringBuilder resultat = new StringBuilder();
+
+            foreach (char c in decompose)
+            {
+                if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark)
+                {
+                    resultat.Append(c);
+                }
+            }
+
+            return resultat.ToString().Replace(" ", "");
+        }
 
         public string StatutDisponibilite
         {
             get
             {
-                // TODO: Selon NombreDemandesActives
-                //  0 => Afficher Disponible (0/2)
-                //  1 => Afficher Disponible (1/2)
-                //  2 ou plus => Afficher Complet (2/2)
-                return "";
+                int nombre = NombreDemandesActives;
+
+                if (nombre >= 2)
+                {
+                    return "Complet (2/2)";
+                }
+
+                return $"Disponible ({nombre}/2)";
             }
         }
     }

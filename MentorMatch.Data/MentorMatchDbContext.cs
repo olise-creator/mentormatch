@@ -12,7 +12,7 @@ namespace MentorMatch.Data
         public MentorMatchDbContext() : base()
         {
         }
-
+        public DbSet<Evaluation> Evaluation { get; set; }
         public DbSet<EtudiantMentor> EtudiantsMentors { get; set; }
         public DbSet<DemandeMentorat> DemandesMentorat { get; set; }
 
@@ -48,7 +48,11 @@ namespace MentorMatch.Data
                 .WithOne(d => d.EtudiantMentor)
                 .HasForeignKey(d => d.EtudiantMentorId)
                 .OnDelete(DeleteBehavior.SetNull);
-
+                modelBuilder.Entity<Evaluation>()
+                    .HasOne(e => e.DemandeMentorat)
+                    .WithOne(d => d.Evaluation)
+                    .HasForeignKey<Evaluation>(e => e.DemandeMentoratId)
+                    .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

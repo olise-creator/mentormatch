@@ -20,6 +20,7 @@ namespace MentorMatch
         public App()
         {
             InitializeComponent();
+
         }
 
         /// <summary>
@@ -42,6 +43,7 @@ namespace MentorMatch
             // using --> Libère automatiquement les ressources quand la variable sort du scope (fin de méthode/bloc).
             //      Sans using : fermer manuellement après l'utilisation du contexte : context.Dispose();
             using MentorMatchDbContext context = new MentorMatchDbContext();
+
 
             DataSeeder seeder = new DataSeeder(context);
             seeder.Seed();

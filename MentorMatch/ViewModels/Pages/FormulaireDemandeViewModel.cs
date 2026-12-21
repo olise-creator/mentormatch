@@ -59,17 +59,26 @@ namespace MentorMatch.ViewModels.Pages
             _demandeEdit = new DemandeViewModel(new DemandeMentorat());
         }
 
+        /// <summary>
+        /// Enregistre la demande du formulaire : ajout si c'est une nouvelle demande (Id = 0), modification sinon.
+        /// Rien n'est enregistré si un champ est invalide.
+        /// </summary>
+        /// <returns>Vrai si la demande a été enregistrée, faux si le formulaire contient des erreurs</returns>
         public bool Enregistrer()
         {
-            // TODO: Valider les données du formulaire
+            // On valide tous les champs : si un seul est invalide, on n'enregistre pas
+            if (!DemandeEdit.ValiderTout())
+            {
+                return false;
+            }
 
             if (DemandeEdit.Id == 0)
             {
-                // TODO: Ajout d'une nouvelle demande
+                _demandeDataProvider.AjouterDemande(DemandeEdit.Modele);
             }
             else
             {
-                // TODO: Modification d'une demande existante
+                _demandeDataProvider.ModifierDemande(DemandeEdit.Modele);
             }
 
             return true;

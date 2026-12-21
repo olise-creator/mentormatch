@@ -170,17 +170,81 @@ namespace MentorMatch.Data
                 // DEMANDES TERMINÉES (date fin dépassée)
                 // ========================================
 
-                // TODO: Une demande terminée sans mentor
-                // TODO: Ajouter une demande terminée avec mentor (ex.: complétée par Marc)
+                // Demandes terminées sans mentor
+                
+                new DemandeMentorat
+                {
+                    Titre = "calcul integral",
+                    Description = "Je veux apprendre les bases des integrales avant le début du cours.",
+                    NumeroEtudiant = "2586155",
+                    Domaine = DomaineCompetence.AppMobiles,
+                    DateFin = dateAujourdhui.AddDays(-30),
+                    EtudiantMentorId = null
+                },
+                new DemandeMentorat
+                {
+                    Titre = "Introduction aux applications ",
+                    Description = "Je veux apprendre les bases des apps mobiles avant le début du cours.",
+                    NumeroEtudiant = "2234568",
+                    Domaine = DomaineCompetence.AppMobiles,
+                    DateFin = dateAujourdhui.AddDays(-10),
+                    EtudiantMentorId = null
+                },
+
+                // Une demande terminée avec mentor (complétée par Marc, compétence BasesDeDonnees)
+                new DemandeMentorat
+                {
+                    Titre = "Requêtes SQL avec jointures",
+                    Description = "Je n'arrivais pas à combiner plusieurs tables avec des jointures.",
+                    NumeroEtudiant = "2345671",
+                    Domaine = DomaineCompetence.BasesDeDonnees,
+                    DateFin = dateAujourdhui.AddDays(-15),
+                    EtudiantMentorId = mentors[1].Id
+                },
 
                 // ========================================
                 // DEMANDES EN COURS (actives avec mentor assigné)
                 // ========================================
 
-                // TODO: Créer 2 demandes en cours avec le même mentor assigné (ex.: assignées à Sophie)
-                // TODO: Créer 2 autres demandes en cours avec différents mentor assignés
+                // 2 demandes en cours avec le même mentor (Sophie, compétence AppWindows)
+                new DemandeMentorat
+                {
+                    Titre = "Binding en WinUI 3",
+                    Description = "Je ne comprends pas la différence entre OneWay et TwoWay avec x:Bind.",
+                    NumeroEtudiant = "2456782",
+                    Domaine = DomaineCompetence.AppWindows,
+                    DateFin = dateAujourdhui.AddDays(8),
+                    EtudiantMentorId = mentors[0].Id
+                },
+                new DemandeMentorat
+                {
+                    Titre = "Navigation entre les pages",
+                    Description = "Mon application plante quand je navigue vers le formulaire avec un paramètre.",
+                    NumeroEtudiant = "2567893",
+                    Domaine = DomaineCompetence.AppWindows,
+                    DateFin = dateAujourdhui.AddDays(12),
+                    EtudiantMentorId = mentors[0].Id
+                },
 
-
+                // 2 autres demandes en cours avec des mentors différents (Marc et Emilie)
+                new DemandeMentorat
+                {
+                    Titre = "Migrations avec EF Core",
+                    Description = "Je ne sais pas quand faire Add-Migration et Update-Database.",
+                    NumeroEtudiant = "2678904",
+                    Domaine = DomaineCompetence.BasesDeDonnees,
+                    DateFin = dateAujourdhui.AddDays(7),
+                    EtudiantMentorId = mentors[1].Id
+                },
+                new DemandeMentorat
+                {
+                    Titre = "Hachage des mots de passe",
+                    Description = "J'aimerais comprendre comment stocker les mots de passe de façon sécuritaire.",
+                    NumeroEtudiant = "2789015",
+                    Domaine = DomaineCompetence.SecuriteClientServeur,
+                    DateFin = dateAujourdhui.AddDays(15),
+                    EtudiantMentorId = mentors[2].Id
+                }
             };
 
             _context.DemandesMentorat.AddRange(demandes);

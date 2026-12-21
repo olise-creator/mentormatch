@@ -44,9 +44,64 @@ namespace MentorMatch.Tests.DataProvidersTests
             };
         }
 
-        // TODO : Écrire les trois tests demandés
-        //  - AssignerMentor : vérifier qu'un mentor a bien été assigné à une demande
-        //  - GetDemandeParId : vérifier qu'une demande existante est bien retournée
-        //  - SupprimerDemande : vérifier que la demande est supprimée et que son mentor est conservé
+        [Fact]
+        public void AssignerMentor_DemandeEtMentorExistants_MentorAssigne()
+        {
+            // Préparer
+            DemandeDataProvider demandeDataProvider = CreerDataProvider(out MentorMatchDbContext context);
+            EtudiantMentor mentor = CreerMentor();
+            DemandeMentorat demande = new DemandeMentorat("Aide WinUI", "Je bloque sur le binding", "1234567",
+                DomaineCompetence.AppWindows, DateOnly.FromDateTime(DateTime.Now.AddDays(7)));
+            context.EtudiantsMentors.Add(mentor);
+            context.DemandesMentorat.Add(demande);
+            context.SaveChanges();
+
+            // Agir
+            demandeDataProvider.AssignerMentor(demande.Id, mentor.Id);
+
+            // Vérifier
+            DemandeMentorat? demandeLue = context.DemandesMentorat.Find(demande.Id);
+            Assert.NotNull(demandeLue);
+            Assert.Equal(mentor.Id, demandeLue.EtudiantMentorId);
+        }
+
+        [Fact]
+        public void GetDemandeParId_DemandeExistante_RetourneDemande()
+        {
+            // Préparer
+            DemandeDataProvider demandeDataProvider = CreerDataProvider(out MentorMatchDbContext context);
+            DemandeMentorat demande = new DemandeMentorat("Aide WinUI", "Je bloque sur le binding", "1234567",
+                DomaineCompetence.AppWindows, DateOnly.FromDateTime(DateTime.Now.AddDays(7)));
+            context.DemandesMentorat.Add(demande);
+            context.SaveChanges();
+
+            // Agir
+            DemandeMentorat? demandeLue = demandeDataProvider.GetDemandeParId(demande.Id);
+
+            // Vérifier
+            Assert.NotNull(demandeLue);
+            Assert.Equal(demande.Id, demandeLue.Id);
+            Assert.Equal(demande.Titre, demandeLue.Titre);
+        }
+
+        [Fact]
+        public void SupprimerDemande_AvecMentor_DemandeSupprimeeEtMentorConserve()
+        {
+            // Préparer
+            DemandeDataProvider demandeDataProvider = CreerDataProvider(out MentorMatchDbContext context);
+            EtudiantMentor mentor = CreerMentor();
+            DemandeMentorat demande = new DemandeMentorat("Aide WinUI", "Je bloque sur le binding", "1234567",
+                DomaineCompetence.AppWindows, DateOnly.FromDateTime(DateTime.Now.AddDays(7)));
+            demande.EtudiantMentor = mentor;
+            context.DemandesMentorat.Add(demande);
+            context.SaveChanges();
+
+            // Agir
+            demandeDataProvider.SupprimerDemande(demande.Id);
+
+            // Vérifier
+            Assert.Null(context.DemandesMentorat.Find(demande.Id));
+            Assert.NotNull(context.EtudiantsMentors.Find(mentor.Id));
+        }
     }
 }
